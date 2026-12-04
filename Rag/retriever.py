@@ -20,7 +20,7 @@ from sentence_transformers import SentenceTransformer
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-DEFAULT_SOURCE = PROJECT_ROOT / "data" / "campus_handbook.txt"
+DEFAULT_SOURCE = PROJECT_ROOT / "data" / "campus_handbook.pdf"
 STORAGE_DIR = PROJECT_ROOT / "storage"
 CHROMA_DIR = STORAGE_DIR / "chroma"
 CHUNKS_FILE = STORAGE_DIR / "indexed_chunks.json"
@@ -127,7 +127,7 @@ def tokenize_for_bm25(text: str) -> list[str]:
 
 
 class CampusHelpIndexer:
-    """Build the Stage 1 BM25 and ChromaDB indexes for one handbook."""
+    
 
     def __init__(
         self,
