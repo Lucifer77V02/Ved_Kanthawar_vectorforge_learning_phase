@@ -1,7 +1,11 @@
-"""Stage 1 of CampusHelp AI: load, chunk, and index the campus handbook.
+"""CampusHelp AI retrieval module.
 
-This module deliberately builds both a dense (ChromaDB) index and a sparse
-(BM25) index from the exact same chunks. Stage 2 will add the search methods.
+Stage 1: load, chunk, and index the handbook into ChromaDB and BM25-ready data.
+Stage 2: load those indexes and retrieve chunks with keyword, semantic, or
+         hybrid (Reciprocal Rank Fusion) search.
+
+The indexer and retriever are separate classes so later stages can import
+CampusHelpRetriever without rebuilding the handbook every time the API starts.
 """
 
 from __future__ import annotations
@@ -127,7 +131,7 @@ def tokenize_for_bm25(text: str) -> list[str]:
 
 
 class CampusHelpIndexer:
-    
+    """Build the Stage 1 BM25 and ChromaDB indexes for one handbook."""
 
     def __init__(
         self,
@@ -278,6 +282,239 @@ def main() -> None:
             print(f"\n{chunk['id']} | start_index={chunk['metadata']['start_index']}")
             print(chunk["text"])
             print("-" * 80)
+
+
+# ---------------------------------------------------------------------------
+# Stage 2: retrieval
+# ---------------------------------------------------------------------------
+
+RRF_CONSTANT = 60
+
+
+class CampusHelpRetriever:
+    """Load the Stage 1 indexes and expose three retrieval strategies.
+
+    BM25 is reconstructed from the portable chunk JSON file. ChromaDB is
+    already persistent on disk, so we connect to the existing collection.
+    The same chunk IDs are used by both methods and by the hybrid merger.
+    """
+
+    def __init__(
+        self,
+        embedding_model_name: str = EMBEDDING_MODEL_NAME,
+        chroma_dir: Path = CHROMA_DIR,
+        chunks_file: Path = CHUNKS_FILE,
+        rrf_constant: int = RRF_CONSTANT,
+    ) -> None:
+        self.embedding_model_name = embedding_model_name
+        self.chroma_dir = Path(chroma_dir).expanduser().resolve()
+        self.chunks_file = Path(chunks_file).expanduser().resolve()
+        # The experiment output and other generated artifacts should follow the
+        # actual index location, not assume a fixed module-level STORAGE_DIR.
+        self.storage_dir = self.chunks_file.parent
+        self.rrf_constant = rrf_constant
+
+        if self.rrf_constant <= 0:
+            raise ValueError("rrf_constant must be greater than zero.")
+        if not self.chunks_file.exists():
+            raise FileNotFoundError(
+                f"Indexed chunk file not found: {self.chunks_file}\n"
+                "Run Stage 1 first: python retriever.py"
+            )
+        if not self.chroma_dir.exists():
+            raise FileNotFoundError(
+                f"ChromaDB directory not found: {self.chroma_dir}\n"
+                "Run Stage 1 first: python retriever.py"
+            )
+
+        saved_data = json.loads(self.chunks_file.read_text(encoding="utf-8"))
+        self.source_path = saved_data.get("source")
+        self.source_name = Path(self.source_path).name if self.source_path else None
+        self.chunks: list[dict[str, Any]] = saved_data.get("chunks", [])
+        if not self.chunks:
+            raise ValueError(
+                f"No chunks were found in {self.chunks_file}. Rebuild Stage 1."
+            )
+
+        self.chunk_by_id = {chunk["id"]: chunk for chunk in self.chunks}
+        if len(self.chunk_by_id) != len(self.chunks):
+            raise ValueError("Duplicate chunk IDs found in the saved chunk file.")
+
+        # Rebuild BM25 from the exact chunk texts saved by Stage 1. This avoids
+        # pickling a Python object and keeps the source data easy to inspect.
+        self.tokenized_chunks = [
+            tokenize_for_bm25(chunk["text"]) for chunk in self.chunks
+        ]
+        self.corpus_vocabulary = {
+            token for document in self.tokenized_chunks for token in document
+        }
+        self.bm25 = BM25Okapi(self.tokenized_chunks)
+
+        # ChromaDB is persistent, so Stage 2 connects to the same collection
+        # created by CampusHelpIndexer in Stage 1.
+        self.chroma_client = chromadb.PersistentClient(path=str(self.chroma_dir))
+        self.collection = self.chroma_client.get_collection(name=COLLECTION_NAME)
+
+        stored_ids = set(self.collection.get().get("ids", []))
+        saved_ids = set(self.chunk_by_id)
+        if stored_ids != saved_ids:
+            raise ValueError(
+                "The saved chunk JSON and ChromaDB collection contain different "
+                "chunk IDs. Re-run Stage 1 to rebuild both indexes from the same "
+                "handbook."
+            )
+
+        self.embedding_model = SentenceTransformer(self.embedding_model_name)
+
+    def keyword_search(self, query: str, k: int = 3) -> list[dict[str, Any]]:
+        """Return the top-k chunks ranked by BM25 keyword relevance."""
+        query = query.strip()
+        if not query:
+            raise ValueError("Search query cannot be empty.")
+        if k <= 0:
+            raise ValueError("k must be greater than zero.")
+
+        query_tokens = tokenize_for_bm25(query)
+        if not query_tokens:
+            return []
+
+        # Avoid returning arbitrary first chunks when none of the query terms
+        # occurs anywhere in the handbook.
+        if not any(token in self.corpus_vocabulary for token in query_tokens):
+            return []
+
+        scores = self.bm25.get_scores(query_tokens)
+        ranked_indices = sorted(
+            range(len(self.chunks)),
+            key=lambda index: (float(scores[index]), -index),
+            reverse=True,
+        )
+
+        results: list[dict[str, Any]] = []
+        for rank, index in enumerate(ranked_indices[: min(k, len(self.chunks))], start=1):
+            chunk = self.chunks[index]
+            results.append(
+                {
+                    "id": chunk["id"],
+                    "text": chunk["text"],
+                    "metadata": {
+                        **chunk.get("metadata", {}),
+                        **({"source": self.source_name} if self.source_name else {}),
+                    },
+                    "rank": rank,
+                    "score": float(scores[index]),
+                    "method": "keyword",
+                }
+            )
+        return results
+
+    def semantic_search(self, query: str, k: int = 3) -> list[dict[str, Any]]:
+        """Return the top-k chunks nearest to the query embedding in ChromaDB."""
+        query = query.strip()
+        if not query:
+            raise ValueError("Search query cannot be empty.")
+        if k <= 0:
+            raise ValueError("k must be greater than zero.")
+
+        result_count = min(k, len(self.chunks))
+        query_embedding = self.embedding_model.encode(
+            [query],
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+        )[0]
+
+        matches = self.collection.query(
+            query_embeddings=[query_embedding.tolist()],
+            n_results=result_count,
+            include=["documents", "metadatas", "distances"],
+        )
+
+        ids = matches.get("ids", [[]])[0]
+        documents = matches.get("documents", [[]])[0]
+        metadatas = matches.get("metadatas", [[]])[0]
+        distances = matches.get("distances", [[]])[0]
+
+        results: list[dict[str, Any]] = []
+        for rank, (chunk_id, document, metadata, distance) in enumerate(
+            zip(ids, documents, metadatas, distances), start=1
+        ):
+            # The collection uses cosine distance. Smaller distance means a
+            # closer match; similarity = 1 - distance is included for intuition.
+            numeric_distance = float(distance)
+            results.append(
+                {
+                    "id": chunk_id,
+                    "text": document or "",
+                    "metadata": metadata or {},
+                    "rank": rank,
+                    "distance": numeric_distance,
+                    "score": 1.0 - numeric_distance,
+                    "method": "semantic",
+                }
+            )
+        return results
+
+    def hybrid_search(self, query: str, k: int = 3) -> list[dict[str, Any]]:
+        """Merge BM25 and semantic rankings with Reciprocal Rank Fusion.
+
+        Each method contributes 1 / (rrf_constant + rank). RRF deliberately
+        combines ranks rather than raw BM25 and vector scores, because their
+        score scales are not directly comparable.
+        """
+        if k <= 0:
+            raise ValueError("k must be greater than zero.")
+
+        keyword_results = self.keyword_search(query, k=k)
+        semantic_results = self.semantic_search(query, k=k)
+
+        fused: dict[str, dict[str, Any]] = {}
+
+        for result in keyword_results:
+            chunk_id = result["id"]
+            fused[chunk_id] = {
+                "id": chunk_id,
+                "text": result["text"],
+                "metadata": result.get("metadata", {}),
+                "rrf_score": 0.0,
+                "keyword_rank": result["rank"],
+                "semantic_rank": None,
+                "method": "hybrid",
+            }
+            fused[chunk_id]["rrf_score"] += 1.0 / (
+                self.rrf_constant + result["rank"]
+            )
+
+        for result in semantic_results:
+            chunk_id = result["id"]
+            if chunk_id not in fused:
+                fused[chunk_id] = {
+                    "id": chunk_id,
+                    "text": result["text"],
+                    "metadata": result.get("metadata", {}),
+                    "rrf_score": 0.0,
+                    "keyword_rank": None,
+                    "semantic_rank": result["rank"],
+                    "method": "hybrid",
+                }
+            else:
+                fused[chunk_id]["semantic_rank"] = result["rank"]
+
+            fused[chunk_id]["rrf_score"] += 1.0 / (
+                self.rrf_constant + result["rank"]
+            )
+
+        ranked_results = sorted(
+            fused.values(),
+            key=lambda item: (-item["rrf_score"], item["id"]),
+        )
+
+        for rank, result in enumerate(ranked_results[:k], start=1):
+            result["rank"] = rank
+            # Keep one common score key so the CLI and later API can display
+            # scores uniformly, while retaining the explicit rrf_score name.
+            result["score"] = result["rrf_score"]
+
+        return ranked_results[:k]
 
 
 if __name__ == "__main__":

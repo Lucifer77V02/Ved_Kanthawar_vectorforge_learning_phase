@@ -1,2 +1,5 @@
 .vscode/
 RAG_Learning_phase.pdf
+run_experiments.py
+data/
+storage/
