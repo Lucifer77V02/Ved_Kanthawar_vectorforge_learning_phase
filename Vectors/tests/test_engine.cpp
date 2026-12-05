@@ -19,17 +19,16 @@ void testDistanceMetrics() {
     std::vector<double> a = {1.0, 2.0, 3.0};
     std::vector<double> b = {4.0, 6.0, 3.0};
 
-    // L2: sqrt((4-1)^2 + (6-2)^2 + (3-3)^2) = sqrt(9 + 16 + 0) = 5.0
+    
     assert(approxEqual(l2->compute(a, b), 5.0));
 
-    // Cosine: dot = 1*4 + 2*6 + 3*3 = 25; ||a|| = sqrt(14); ||b|| = sqrt(61)
+    
     double expectedCosine = 1.0 - (25.0 / (std::sqrt(14.0) * std::sqrt(61.0)));
     assert(approxEqual(cosine->compute(a, b), expectedCosine));
 
-    // Dot (negated): -(4 + 12 + 9) = -25.0
+ 
     assert(approxEqual(dot->compute(a, b), -25.0));
 
-    // Zero vector in cosine should throw
     bool threw = false;
     try {
         cosine->compute({0.0, 0.0, 0.0}, a);
@@ -52,12 +51,12 @@ void testTopKSearch() {
         std::make_unique<WriteAheadLog>(walFile)
     );
 
-    // Insert 25 vectors at (i, 0) for i = 1..25
+   
     for (int i = 1; i <= 25; ++i) {
         engine.insert("v" + std::to_string(i), {static_cast<double>(i), 0.0});
     }
 
-    // Query near (0, 0): closest should be v1, v2, v3, v4, v5
+    
     auto top3 = engine.search({0.0, 0.0}, 3);
     assert(top3.size() == 3);
     assert(top3[0].id == "v1" && top3[1].id == "v2" && top3[2].id == "v3");
@@ -66,7 +65,7 @@ void testTopKSearch() {
     assert(top5.size() == 5);
     assert(top5[3].id == "v4" && top5[4].id == "v5");
 
-    // Bonus: test SearchObserver
+  
     RecordingSearchObserver observer;
     engine.search({0.0, 0.0}, 3, &observer);
     assert(observer.visited().size() == 25);
@@ -89,12 +88,11 @@ void testUpdateAndDelete() {
     engine.insert("a", {1.0, 0.0});
     engine.insert("b", {10.0, 0.0});
 
-    // Update "b" to be closer than "a"
+  
     engine.insert("b", {0.5, 0.0});
     auto res = engine.search({0.0, 0.0}, 2);
     assert(res[0].id == "b" && res[1].id == "a");
 
-    // Delete "b"
     assert(engine.remove("b") == true);
     res = engine.search({0.0, 0.0}, 2);
     assert(res.size() == 1 && res[0].id == "a");
@@ -114,22 +112,22 @@ void testEdgeCases() {
         std::make_unique<WriteAheadLog>(walFile)
     );
 
-    // Search empty engine
+   
     assert(engine.search({1.0, 2.0, 3.0}, 5).empty());
 
-    // Delete non-existent ID
+  
     assert(engine.remove("ghost") == false);
 
     engine.insert("v1", {1.0, 1.0, 1.0});
 
-    // k = 0
+
     assert(engine.search({1.0, 1.0, 1.0}, 0).empty());
 
-    // k > stored vectors
+
     auto res = engine.search({1.0, 1.0, 1.0}, 10);
     assert(res.size() == 1);
 
-    // Mismatched dimension on insert
+
     bool threwInsert = false;
     try {
         engine.insert("bad", {1.0, 2.0});
@@ -138,7 +136,6 @@ void testEdgeCases() {
     }
     assert(threwInsert);
 
-    // Mismatched dimension on search
     bool threwSearch = false;
     try {
         engine.search({1.0}, 1);
@@ -176,8 +173,7 @@ void testCrashRecovery() {
 
         beforeCrash = engine.search({0.0, 0.0}, 5);
         assert(beforeCrash.size() == 3);
-    } // engine destroyed here
-
+    }
     {
         VectorEngine recoveredEngine(
             2,

@@ -54,7 +54,7 @@ public:
             throw std::invalid_argument("Cosine distance is undefined for zero-length vectors.");
         }
         double similarity = dot / (std::sqrt(normA) * std::sqrt(normB));
-        // Clamp to [-1, 1] to guard against floating-point drift
+        
         similarity = std::max(-1.0, std::min(1.0, similarity));
         return 1.0 - similarity;
     }
@@ -64,7 +64,7 @@ public:
 
 class DotProductDistance : public IDistanceMetric {
 public:
-    // Negated dot product so smaller score always means a closer match
+    
     double compute(const std::vector<double>& a, const std::vector<double>& b) const override {
         validateInputs(a, b);
         double dot = 0.0;

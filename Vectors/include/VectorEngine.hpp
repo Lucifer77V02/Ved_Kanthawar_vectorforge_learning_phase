@@ -34,7 +34,7 @@ public:
         }
         validateDimension(vec);
 
-        // Write-Ahead: persist to disk BEFORE updating memory
+        
         wal_->logInsert(id, vec);
         index_->upsert(id, vec);
     }
@@ -44,7 +44,7 @@ public:
             throw std::invalid_argument("Vector ID must not be empty.");
         }
 
-        // Write-Ahead: persist delete BEFORE updating memory
+        
         wal_->logDelete(id);
         return index_->erase(id);
     }
