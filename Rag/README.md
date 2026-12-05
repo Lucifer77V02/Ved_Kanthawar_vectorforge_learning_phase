@@ -6,7 +6,7 @@ A Retrieval-Augmented Generation (RAG) web application that answers student ques
 
 ## Demo Video
 
-> **Video Walkthrough (Google Drive):** [Watch CampusHelp AI Demo Video](https://drive.google.com/file/d/YOUR_GDRIVE_FILE_ID/view?usp=sharing)
+> **Video Walkthrough (Google Drive):** [Watch CampusHelp AI Demo Video](https://drive.google.com/file/d/1oaH9G5oyZn6f_1aems4SY7zMEqprB9gh/view?usp=sharing)
 >
 > *Replace `YOUR_GDRIVE_FILE_ID` above with your uploaded Google Drive video link (make sure sharing is set to "Anyone with the link can view").*
 

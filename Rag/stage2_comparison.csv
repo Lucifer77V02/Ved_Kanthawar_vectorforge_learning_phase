@@ -1,0 +1,5 @@
+﻿Question,Keyword result (good / okay / bad),Semantic result (good / okay / bad),Hybrid result (good / okay / bad),Winner,One-line reason
+Q1 — Exact-match: What is the use of Form 1.5 ?,good,okay,good,Keyword,"Keyword directly pointed to the chuncks including terms like ""Form"",""1.5"" etc."
+Q2 — Conceptual / paraphrased: What would happen if I skip mid-semester exam since I was admitted to hospital?,bad,good,okay,Semantic,"Semantical rank chunks gives related information ,procedure for make up exam,withdrawal from course etc.hybrid gave unrelated chunk(grade for each marks etc)"
+Q3 — Mixed: What is grade I and what happens if a student recieves I grade?,good,okay,good,Hybrid,Hybid gives what is I grade and what happens if I grade is awarded.
+Q4 — Standard factual: what are the credit requirements for a degree?,okay,good,okay,Semantic,Semantic search stick with credit requirement criteria of degree.

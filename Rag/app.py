@@ -28,7 +28,7 @@ SEARCH_MODE_OPTIONS: dict[str, str] = {
 
 SAMPLE_QUESTIONS = [
     "What is the use of Form F1.5?",
-    "What would happen if I skip end semester exam since I was admitted to hospital?",
+    "What would happen if I skip mid semester exam since I was admitted to hospital?",
     "What is grade I and what happens if a student receives I grade?",
     "What are the credit requirements for a degree?",
     "Who won the 2026 Cricket World Cup?",

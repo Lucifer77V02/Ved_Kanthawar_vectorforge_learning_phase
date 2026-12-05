@@ -38,6 +38,7 @@ PLACEHOLDER_ENDPOINT_MARKERS = ("YOUR-ENDPOINT", "example.com")
 TOP_K = 3
 FALLBACK_ANSWER = "I could not find this information in the campus handbook."
 LOCAL_GENERATE_LOCK = threading.Lock()
+LOCAL_LOAD_LOCK = threading.Lock()
 
 app = FastAPI(
     title="CampusHelp AI API",
@@ -382,7 +383,8 @@ def _generate_local_answer(
     """Generate a chat response using a local Hugging Face transformers model."""
     import torch
 
-    tokenizer, model = _load_local_model(model_name, get_hf_token())
+    with LOCAL_LOAD_LOCK:
+        tokenizer, model = _load_local_model(model_name, get_hf_token())
     if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
         prompt_text = tokenizer.apply_chat_template(
             messages,
