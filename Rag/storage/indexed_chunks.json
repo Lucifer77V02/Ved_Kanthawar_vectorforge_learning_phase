@@ -1,8 +1,8 @@
 {
   "source": "C:\\Users\\Ved kanthawar\\Desktop\\vectorforge_assignment\\Rag\\data\\campus_handbook.pdf",
   "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
-  "chunk_size": 500,
-  "chunk_overlap": 50,
+  "chunk_size": 512,
+  "chunk_overlap": 64,
   "chunks": [
     {
       "id": "chunk_0000",
@@ -30,7 +30,7 @@
     },
     {
       "id": "chunk_0003",
-      "text": "[Page 2]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 2\nSection 1: About the Institute and this Rulebook\n1.1 The Institute\nThe National Institute of Technology Karnataka, Surathkal (NITK) is an Institution of National Importance\nlocated at Srinivasnagar, Mangalore, Karnataka - 575025. Its motto is \"Work is Worship\". The Institute's vision\nis to help students grow into good human beings, responsible citizens and competent professionals.",
+      "text": "[Page 2]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 2\nSection 1: About the Institute and this Rulebook\n1.1 The Institute\nThe National Institute of Technology Karnataka, Surathkal (NITK) is an Institution of National Importance\nlocated at Srinivasnagar, Mangalore, Karnataka - 575025. Its motto is \"Work is Worship\". The Institute's vision\nis to help students grow into good human beings, responsible citizens and competent professionals.\n1.2 Departments",
       "metadata": {
         "chunk_index": 3,
         "start_index": 996
@@ -54,7 +54,7 @@
     },
     {
       "id": "chunk_0006",
-      "text": "Head of the Department (HOD) handles departmental matters such as make-up examination requests. The\nChief Warden looks after the hostels. The Faculty Advisor is a teacher appointed for each admission batch to\nguide students on courses and academic matters throughout their study. The Departmental Undergraduate\nCommittee (DUGC) manages the B.Tech. courses of a department.\n1.4 Medium and Binding Nature",
+      "text": "Head of the Department (HOD) handles departmental matters such as make-up examination requests. The\nChief Warden looks after the hostels. The Faculty Advisor is a teacher appointed for each admission batch to\nguide students on courses and academic matters throughout their study. The Departmental Undergraduate\nCommittee (DUGC) manages the B.Tech. courses of a department.\n1.4 Medium and Binding Nature\nThe medium of instruction and evaluation is English. These regulations are approved by the Senate and are",
       "metadata": {
         "chunk_index": 6,
         "start_index": 2409
@@ -62,18 +62,18 @@
     },
     {
       "id": "chunk_0007",
-      "text": "1.4 Medium and Binding Nature\nThe medium of instruction and evaluation is English. These regulations are approved by the Senate and are\nbinding on all students. They may be revised by the Senate from time to time. Disputes about the regulations\nare addressed to the Senate, whose decision is final.\nSection 2: Academic Calendar and Registration\n2.1 Duration of the B.Tech. Programme\nThe normal duration of the B.Tech. degree is eight semesters. The maximum time allowed to meet all degree",
+      "text": "binding on all students. They may be revised by the Senate from time to time. Disputes about the regulations\nare addressed to the Senate, whose decision is final.\nSection 2: Academic Calendar and Registration\n2.1 Duration of the B.Tech. Programme\nThe normal duration of the B.Tech. degree is eight semesters. The maximum time allowed to meet all degree\nrequirements is eight years from the date of first registration.\n2.2 Semesters",
       "metadata": {
         "chunk_index": 7,
-        "start_index": 2782
+        "start_index": 2918
       }
     },
     {
       "id": "chunk_0008",
-      "text": "requirements is eight years from the date of first registration.\n2.2 Semesters\nEach academic year has two semesters of 20 weeks each, including evaluation and grade finalisation. A\nsemester must have at least 70 teaching days. The Odd Semester typically runs from mid-July to November,\nand the Even Semester from January to mid-May. A Summer Session may also be scheduled. The Academic\nCalendar (registration dates, mid-semester examination, end-semester examination, vacations) is prepared",
+      "text": "2.2 Semesters\nEach academic year has two semesters of 20 weeks each, including evaluation and grade finalisation. A\nsemester must have at least 70 teaching days. The Odd Semester typically runs from mid-July to November,\nand the Even Semester from January to mid-May. A Summer Session may also be scheduled. The Academic\nCalendar (registration dates, mid-semester examination, end-semester examination, vacations) is prepared",
       "metadata": {
         "chunk_index": 8,
-        "start_index": 3271
+        "start_index": 3336
       }
     },
     {
@@ -102,7 +102,7 @@
     },
     {
       "id": "chunk_0012",
-      "text": "[Page 3]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 3\nsummer session.\n2.4 Pre-Registration for Electives\nPre-registration is mandatory for students of the second and higher semesters. Departments announce the list\nof courses for the next semester at least four weeks before the last day of classes, and students must\ncomplete pre-registration for electives at least two weeks before the last day of classes.",
+      "text": "[Page 3]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 3\nsummer session.\n2.4 Pre-Registration for Electives\nPre-registration is mandatory for students of the second and higher semesters. Departments announce the list\nof courses for the next semester at least four weeks before the last day of classes, and students must\ncomplete pre-registration for electives at least two weeks before the last day of classes.\n2.5 Conditions to Register for the Next Semester",
       "metadata": {
         "chunk_index": 12,
         "start_index": 4885
@@ -126,7 +126,7 @@
     },
     {
       "id": "chunk_0015",
-      "text": "100 to 499 are for undergraduate students, and 600 to 999 for postgraduate and research students.\n2.7 Prerequisites\nSome courses need earlier courses to have been completed. These prerequisites are not listed in the general\nregulations. They are specified clearly by the DUGC of the department in the curriculum of each programme.\nA student should check the prerequisites for a course in the department's curriculum and consult the Faculty\nAdvisor before registering.",
+      "text": "100 to 499 are for undergraduate students, and 600 to 999 for postgraduate and research students.\n2.7 Prerequisites\nSome courses need earlier courses to have been completed. These prerequisites are not listed in the general\nregulations. They are specified clearly by the DUGC of the department in the curriculum of each programme.\nA student should check the prerequisites for a course in the department's curriculum and consult the Faculty\nAdvisor before registering.\nSection 3: Evaluation, Grading and Results",
       "metadata": {
         "chunk_index": 15,
         "start_index": 6262
@@ -134,18 +134,18 @@
     },
     {
       "id": "chunk_0016",
-      "text": "Advisor before registering.\nSection 3: Evaluation, Grading and Results\n3.1 Relative Letter Grading\nPerformance is assessed through letter grades awarded on the basis of the class performance distribution\n(relative grading), not through a fixed conversion from percentage marks to grade points. Double-letter grades\nshow the level of achievement on a 0 to 10 scale.\nLetter grade\nGrade points\nRemarks\nAA\n10\nOutstanding achievement relative to the class\nAB\n9\nBB\n8\nBC\n7\nCC\n6\nCD\n5\nDD\n4",
+      "text": "Section 3: Evaluation, Grading and Results\n3.1 Relative Letter Grading\nPerformance is assessed through letter grades awarded on the basis of the class performance distribution\n(relative grading), not through a fixed conversion from percentage marks to grade points. Double-letter grades\nshow the level of achievement on a 0 to 10 scale.\nLetter grade\nGrade points\nRemarks\nAA\n10\nOutstanding achievement relative to the class\nAB\n9\nBB\n8\nBC\n7\nCC\n6\nCD\n5\nDD\n4\nMarginal performance; the minimum passing grade\nFF\n0",
       "metadata": {
         "chunk_index": 16,
-        "start_index": 6702
+        "start_index": 6730
       }
     },
     {
       "id": "chunk_0017",
-      "text": "AB\n9\nBB\n8\nBC\n7\nCC\n6\nCD\n5\nDD\n4\nMarginal performance; the minimum passing grade\nFF\n0\nFail due to poor performance\nFA\n0\nFail due to attendance shortage (below 75 percent)\nSpecial grades: I means incomplete (absence in the end-semester examination), U means audited course, W\nmeans withdrawal from a course, S means satisfactory and N means unsatisfactory (both used for Mandatory\nLearning Courses). Grade points are not given for I, U, W, S and N.\n3.2 Weightage of Components",
+      "text": "CD\n5\nDD\n4\nMarginal performance; the minimum passing grade\nFF\n0\nFail due to poor performance\nFA\n0\nFail due to attendance shortage (below 75 percent)\nSpecial grades: I means incomplete (absence in the end-semester examination), U means audited course, W\nmeans withdrawal from a course, S means satisfactory and N means unsatisfactory (both used for Mandatory\nLearning Courses). Grade points are not given for I, U, W, S and N.\n3.2 Weightage of Components",
       "metadata": {
         "chunk_index": 17,
-        "start_index": 7153
+        "start_index": 7173
       }
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "id": "chunk_0019",
-      "text": "[Page 4]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 4\nend-semester examination (3 to 4 hours), 20 to 25 percent for the mid-semester examination (1 to 1.5 hours)\nand 25 to 40 percent for continuous evaluation. Any other distribution needs approval of the DUGC. Practical\n(0-0-P) courses are graded on a continuous evaluation scheme approved by the DUGC. The course instructor",
+      "text": "[Page 4]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 4\nend-semester examination (3 to 4 hours), 20 to 25 percent for the mid-semester examination (1 to 1.5 hours)\nand 25 to 40 percent for continuous evaluation. Any other distribution needs approval of the DUGC. Practical\n(0-0-P) courses are graded on a continuous evaluation scheme approved by the DUGC. The course instructor\nmust announce the evaluation plan within the first week of the semester.",
       "metadata": {
         "chunk_index": 19,
         "start_index": 7825
@@ -166,66 +166,66 @@
     },
     {
       "id": "chunk_0020",
-      "text": "must announce the evaluation plan within the first week of the semester.\n3.3 Cutoff Guideline\nThe Course Instructor decides the cutoff marks using class statistics such as the mean and standard\ndeviation. As a general Senate guideline, the minimum cutoff for AA is 70 percent and for DD is 20 percent. A\nteacher who gives AA below 70 percent, or DD below 20 percent, must justify it to the DUGC.\n3.4 FF and FA Grades",
+      "text": "3.3 Cutoff Guideline\nThe Course Instructor decides the cutoff marks using class statistics such as the mean and standard\ndeviation. As a general Senate guideline, the minimum cutoff for AA is 70 percent and for DD is 20 percent. A\nteacher who gives AA below 70 percent, or DD below 20 percent, must justify it to the DUGC.\n3.4 FF and FA Grades\nA student with FF in a course may be allowed to appear in a make-up end-semester examination. If the",
       "metadata": {
         "chunk_index": 20,
-        "start_index": 8255
+        "start_index": 8328
       }
     },
     {
       "id": "chunk_0021",
-      "text": "3.4 FF and FA Grades\nA student with FF in a course may be allowed to appear in a make-up end-semester examination. If the\nstudent passes it, only the minimum passing grade DD is awarded; otherwise FF remains. Only regular\nregistrants of the course in that semester can take the make-up examination. A student who still has FF must\nre-register for the course when it is next offered. A student with FA must re-register for the course until a",
+      "text": "student passes it, only the minimum passing grade DD is awarded; otherwise FF remains. Only regular\nregistrants of the course in that semester can take the make-up examination. A student who still has FF must\nre-register for the course when it is next offered. A student with FA must re-register for the course until a\npassing grade is obtained. For an elective course with FF or FA, the student may repeat it or take a different",
       "metadata": {
         "chunk_index": 21,
-        "start_index": 8651
+        "start_index": 8773
       }
     },
     {
       "id": "chunk_0022",
-      "text": "passing grade is obtained. For an elective course with FF or FA, the student may repeat it or take a different\nelective. Failing grades stay on the grade card permanently, except an FF converted to DD in a make-up\nexamination held before the next semester starts.\n3.5 SGPA and CGPA\nPerformance is shown by the Semester Grade Point Average (SGPA) and the Cumulative Grade Point\nAverage (CGPA). Both are credit-weighted averages of grade points, and they include the FF and FA grades.",
+      "text": "elective. Failing grades stay on the grade card permanently, except an FF converted to DD in a make-up\nexamination held before the next semester starts.\n3.5 SGPA and CGPA\nPerformance is shown by the Semester Grade Point Average (SGPA) and the Cumulative Grade Point\nAverage (CGPA). Both are credit-weighted averages of grade points, and they include the FF and FA grades.\nWhen a student re-takes a failed course, the failed credits are not counted again in the CGPA denominator.",
       "metadata": {
         "chunk_index": 22,
-        "start_index": 9092
+        "start_index": 9203
       }
     },
     {
       "id": "chunk_0023",
-      "text": "When a student re-takes a failed course, the failed credits are not counted again in the CGPA denominator.\nThere is no official conversion between CGPA and percentage, but a CGPA of 6.0 or above can be treated as\nequal to First Class, and a CGPA from 5.0 up to below 6.0 as Second Class. Notionally, CGPA multiplied by\n10 gives a percentage.\n3.6 Display of Grades and Appeal for Review\nFinal grades are displayed for at least one working day, during which a student can approach the course",
+      "text": "There is no official conversion between CGPA and percentage, but a CGPA of 6.0 or above can be treated as\nequal to First Class, and a CGPA from 5.0 up to below 6.0 as Second Class. Notionally, CGPA multiplied by\n10 gives a percentage.\n3.6 Display of Grades and Appeal for Review\nFinal grades are displayed for at least one working day, during which a student can approach the course\ninstructor for clarification. A student unhappy with a grade must first approach the Course Instructor, then the",
       "metadata": {
         "chunk_index": 23,
-        "start_index": 9575
+        "start_index": 9682
       }
     },
     {
       "id": "chunk_0024",
-      "text": "instructor for clarification. A student unhappy with a grade must first approach the Course Instructor, then the\nDUGC, and only if the matter is still not solved, appeal to the Departmental Academic Appeals Board (DAAB)\nbefore the date given in the Academic Calendar. The appeal fee is decided by the Senate and is refunded if\nthe appeal is upheld.\nSection 4: Attendance, Leave and Absence\n4.1 Minimum Attendance",
+      "text": "DUGC, and only if the matter is still not solved, appeal to the Departmental Academic Appeals Board (DAAB)\nbefore the date given in the Academic Calendar. The appeal fee is decided by the Senate and is refunded if\nthe appeal is upheld.\nSection 4: Attendance, Leave and Absence\n4.1 Minimum Attendance\nAll students must attend every lecture, tutorial and practical class. The minimum attendance required is 75",
       "metadata": {
         "chunk_index": 24,
-        "start_index": 10065
+        "start_index": 10178
       }
     },
     {
       "id": "chunk_0025",
-      "text": "4.1 Minimum Attendance\nAll students must attend every lecture, tutorial and practical class. The minimum attendance required is 75\npercent of the classes actually conducted in a course, with lectures, tutorials and practicals taken together as\napplicable. A student with less than 75 percent attendance in a course is not allowed to appear in the\nend-semester examination of that course, whatever the academic performance and whatever the reason for\nabsence, and is awarded the FA grade.",
+      "text": "percent of the classes actually conducted in a course, with lectures, tutorials and practicals taken together as\napplicable. A student with less than 75 percent attendance in a course is not allowed to appear in the\nend-semester examination of that course, whatever the academic performance and whatever the reason for\nabsence, and is awarded the FA grade.\n4.2 Attendance for Approved Activities\nApproved leave, for example representing the Institute in sports and games, placement activities, NCC or",
       "metadata": {
         "chunk_index": 25,
-        "start_index": 10455
+        "start_index": 10586
       }
     },
     {
       "id": "chunk_0026",
-      "text": "absence, and is awarded the FA grade.\n4.2 Attendance for Approved Activities\nApproved leave, for example representing the Institute in sports and games, placement activities, NCC or\nNSS activities, is covered inside the 75 percent requirement. A maximum of seven days of attendance in a\nsemester may be granted to students absent for approved curricular and extracurricular activities, after due\napproval from the Institute.\n4.3 Finalising Attendance",
+      "text": "NSS activities, is covered inside the 75 percent requirement. A maximum of seven days of attendance in a\nsemester may be granted to students absent for approved curricular and extracurricular activities, after due\napproval from the Institute.\n4.3 Finalising Attendance\nThe course instructor finalises the attendance three calendar days before the last day of classes of the\nsemester and displays it prominently in the department. The instructor also reports it in writing to the HOD,",
       "metadata": {
         "chunk_index": 26,
-        "start_index": 10905
+        "start_index": 11087
       }
     },
     {
       "id": "chunk_0027",
-      "text": "4.3 Finalising Attendance\nThe course instructor finalises the attendance three calendar days before the last day of classes of the\nsemester and displays it prominently in the department. The instructor also reports it in writing to the HOD,\nand must show the attendance record to a student on request. Instructors report cases of low attendance and\nvery poor performance to the HOD every month.",
+      "text": "and must show the attendance record to a student on request. Instructors report cases of low attendance and\nvery poor performance to the HOD every month.",
       "metadata": {
         "chunk_index": 27,
-        "start_index": 11330
+        "start_index": 11571
       }
     },
     {
@@ -238,7 +238,7 @@
     },
     {
       "id": "chunk_0029",
-      "text": "Faculty Advisor and the HOD. The Dean (Academic) may grant the leave or ask the student to withdraw from\nthe course for that semester because of the long absence. Before going on leave, the student must inform the\nCourse Instructors, the Dean (Students Welfare) and the Chief Warden of the hostel.\nThe Student's Leave Application is Form F0.4. The student states the period of absence and the nature of",
+      "text": "Faculty Advisor and the HOD. The Dean (Academic) may grant the leave or ask the student to withdraw from\nthe course for that semester because of the long absence. Before going on leave, the student must inform the\nCourse Instructors, the Dean (Students Welfare) and the Chief Warden of the hostel.\nThe Student's Leave Application is Form F0.4. The student states the period of absence and the nature of\nleave (casual leave, medical leave, or special permission for sports, cultural meets or conferences). The",
       "metadata": {
         "chunk_index": 29,
         "start_index": 12177
@@ -246,71 +246,71 @@
     },
     {
       "id": "chunk_0030",
-      "text": "leave (casual leave, medical leave, or special permission for sports, cultural meets or conferences). The\nChairman of the DUGC can approve leave of up to 14 days. If the leave is for more than 14 days, the\napplication is forwarded to the Dean (Academic) for approval.\n4.5 Absence in the Mid-Semester Examination\nA student who misses the mid-semester examination because of illness or other contingencies can request a",
+      "text": "Chairman of the DUGC can approve leave of up to 14 days. If the leave is for more than 14 days, the\napplication is forwarded to the Dean (Academic) for approval.\n4.5 Absence in the Mid-Semester Examination\nA student who misses the mid-semester examination because of illness or other contingencies can request a\nmake-up examination within two weeks after the mid-semester examination. The request is given to the HOD",
       "metadata": {
         "chunk_index": 30,
-        "start_index": 12580
+        "start_index": 12686
       }
     },
     {
       "id": "chunk_0031",
-      "text": "make-up examination within two weeks after the mid-semester examination. The request is given to the HOD\nwith necessary supporting documents and certificates from authorised persons. The HOD considers the\nrequest on merit, after consulting the course instructor, and may permit a make-up mid-semester examination.\n4.6 Absence in the End-Semester Examination\nA student who misses the end-semester examination on medical grounds or in other special circumstances",
+      "text": "with necessary supporting documents and certificates from authorised persons. The HOD considers the\nrequest on merit, after consulting the course instructor, and may permit a make-up mid-semester examination.\n4.6 Absence in the End-Semester Examination\nA student who misses the end-semester examination on medical grounds or in other special circumstances\ncan apply for the I (Incomplete) grade in that course, with supporting documents and certificates from",
       "metadata": {
         "chunk_index": 31,
-        "start_index": 12998
+        "start_index": 13103
       }
     },
     {
       "id": "chunk_0032",
-      "text": "can apply for the I (Incomplete) grade in that course, with supporting documents and certificates from\nauthorised persons, to the HOD. The HOD may permit a make-up end-semester examination, possibly along\nwith the students who got FF. The student must complete all course requirements within the period given in\nthe Academic Calendar, which can be extended till the first week of the next semester under special",
+      "text": "authorised persons, to the HOD. The HOD may permit a make-up end-semester examination, possibly along\nwith the students who got FF. The student must complete all course requirements within the period given in\nthe Academic Calendar, which can be extended till the first week of the next semester under special\ncircumstances. The I grade is then converted to a regular letter grade, with a penalty of one grade point,",
       "metadata": {
         "chunk_index": 32,
-        "start_index": 13459
+        "start_index": 13562
       }
     },
     {
       "id": "chunk_0033",
-      "text": "circumstances. The I grade is then converted to a regular letter grade, with a penalty of one grade point,\nmeaning the grade immediately below the one the student would have otherwise received. If the student does\nnot apply for the I grade, a letter grade is given based on the in-semester performance.\nSection 5: Add, Drop, Audit and Withdrawal\n5.1 Add, Drop and Credit-Audit Options\nADD: a student can add courses till the late registration date in the Academic Calendar. DROP: on the",
+      "text": "meaning the grade immediately below the one the student would have otherwise received. If the student does\nnot apply for the I grade, a letter grade is given based on the in-semester performance.\nSection 5: Add, Drop, Audit and Withdrawal\n5.1 Add, Drop and Credit-Audit Options\nADD: a student can add courses till the late registration date in the Academic Calendar. DROP: on the\nrecommendation of the teaching department and the parent department, a student can drop courses until two",
       "metadata": {
         "chunk_index": 33,
-        "start_index": 13871
+        "start_index": 13978
       }
     },
     {
       "id": "chunk_0034",
-      "text": "recommendation of the teaching department and the parent department, a student can drop courses until two\nweeks after classes commence. cU option: a student can register for a course as audit, or convert a course\nbetween credit and audit, with the consent of the Faculty Advisor and Course Instructor, until two weeks after\nclasses commence. Core courses cannot be audited.\n5.2 Withdrawal from a Course (W grade)",
+      "text": "weeks after classes commence. cU option: a student can register for a course as audit, or convert a course\nbetween credit and audit, with the consent of the Faculty Advisor and Course Instructor, until two weeks after\nclasses commence. Core courses cannot be audited.\n5.2 Withdrawal from a Course (W grade)\nAfter the drop date, a student can withdraw from a course only in extremely exceptional circumstances, such",
       "metadata": {
         "chunk_index": 34,
-        "start_index": 14358
+        "start_index": 14464
       }
     },
     {
       "id": "chunk_0035",
-      "text": "5.2 Withdrawal from a Course (W grade)\nAfter the drop date, a student can withdraw from a course only in extremely exceptional circumstances, such\nas medical emergencies, family tragedies or other unavoidable situations. The student submits Form F1.3\n(Course Withdrawal Form) with an explanation. The request is routed through the Faculty Advisor, the Course\nInstructor and the DUGC, and is approved by the Dean (Academic). Withdrawal is not allowed after grades for",
+      "text": "as medical emergencies, family tragedies or other unavoidable situations. The student submits Form F1.3\n(Course Withdrawal Form) with an explanation. The request is routed through the Faculty Advisor, the Course\nInstructor and the DUGC, and is approved by the Dean (Academic). Withdrawal is not allowed after grades for\nthe semester are finalised. The W grade stays permanently on the grade card.\n5.3 Re-registration After FF or FA",
       "metadata": {
         "chunk_index": 35,
-        "start_index": 14732
+        "start_index": 14879
       }
     },
     {
       "id": "chunk_0036",
-      "text": "the semester are finalised. The W grade stays permanently on the grade card.\n5.3 Re-registration After FF or FA\nA student who must repeat a course because of an FF or FA grade, or because of a branch change, applies\nusing Form F1.2 (Course Re-Registration Form) before the last date of course registration. The form is routed\nthrough the Faculty Advisor and the HOD, and approved by the Associate Dean (Academics). For a failed",
+      "text": "5.3 Re-registration After FF or FA\nA student who must repeat a course because of an FF or FA grade, or because of a branch change, applies\nusing Form F1.2 (Course Re-Registration Form) before the last date of course registration. The form is routed\nthrough the Faculty Advisor and the HOD, and approved by the Associate Dean (Academics). For a failed\nsummer-session course, Form F1.7 (Summer Session Course Re-Registration Form) is used. For an elective",
       "metadata": {
         "chunk_index": 36,
-        "start_index": 15199
+        "start_index": 15276
       }
     },
     {
       "id": "chunk_0037",
-      "text": "summer-session course, Form F1.7 (Summer Session Course Re-Registration Form) is used. For an elective\nwith FF, a different elective can be taken in lieu, using the In Lieu Elective Course Registration Form.\n5.4 Other Forms\nForm F1.4 is for discontinuing the Honors programme, and Form F1.5 is for discontinuing a Minor programme.\nBoth must be submitted before the drop date of course registration. Form F1.6 is the approval form for",
+      "text": "with FF, a different elective can be taken in lieu, using the In Lieu Elective Course Registration Form.\n5.4 Other Forms\nForm F1.4 is for discontinuing the Honors programme, and Form F1.5 is for discontinuing a Minor programme.\nBoth must be submitted before the drop date of course registration. Form F1.6 is the approval form for",
       "metadata": {
         "chunk_index": 37,
-        "start_index": 15627
+        "start_index": 15730
       }
     },
     {
       "id": "chunk_0038",
-      "text": "[Page 6]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 6\nregistering a MOOC course as an elective.\n5.5 Credit Transfer\nB.Tech. students with a CGPA of 7.5 or above can credit courses approved by the DUGC, from other\ninstitutions with which NITK has an MOU, during the third and fourth year and summer breaks. At most 20\ncredits can be transferred. Transferred credits count towards the credit requirement of the degree but are not",
+      "text": "[Page 6]\nNITK Surathkal - Academic & Hostel Rulebook (Learning Edition, based on UG Curriculum 2022)\nPage 6\nregistering a MOOC course as an elective.\n5.5 Credit Transfer\nB.Tech. students with a CGPA of 7.5 or above can credit courses approved by the DUGC, from other\ninstitutions with which NITK has an MOU, during the third and fourth year and summer breaks. At most 20\ncredits can be transferred. Transferred credits count towards the credit requirement of the degree but are not\nused for SGPA or CGPA.",
       "metadata": {
         "chunk_index": 38,
         "start_index": 16064
@@ -342,7 +342,7 @@
     },
     {
       "id": "chunk_0042",
-      "text": "credit), Practical Training (1 credit, registered in the seventh semester) and Liberal Arts / Co-curricular /\nExtra-curricular activities (10 credits, registered in the seventh semester). In the Liberal Arts category,\nactivities such as club work, NSS, sports, NCC or Yoga, and certified language or fine arts courses earn\ncredits, with category-wise maximum limits.\n6.3 Electives, MOOCs and Projects",
+      "text": "credit), Practical Training (1 credit, registered in the seventh semester) and Liberal Arts / Co-curricular /\nExtra-curricular activities (10 credits, registered in the seventh semester). In the Liberal Arts category,\nactivities such as club work, NSS, sports, NCC or Yoga, and certified language or fine arts courses earn\ncredits, with category-wise maximum limits.\n6.3 Electives, MOOCs and Projects\nStudents may take certified MOOC courses (NPTEL, SWAYAM and similar) for up to 8 credits of their elective",
       "metadata": {
         "chunk_index": 42,
         "start_index": 17823
@@ -350,26 +350,26 @@
     },
     {
       "id": "chunk_0043",
-      "text": "6.3 Electives, MOOCs and Projects\nStudents may take certified MOOC courses (NPTEL, SWAYAM and similar) for up to 8 credits of their elective\nrequirement, with DUGC approval. MOOC credits do not count in SGPA or CGPA. The Major Project is a\ncourse of 4 to 6 credits, normally done in the seventh and eighth semesters.\n6.4 Minor, Honors and Focus Area\nOption\nExtra credits\nWho is eligible\nMinor\n15 to 20\nCleared all first and second semester courses in the first attempt, with",
+      "text": "requirement, with DUGC approval. MOOC credits do not count in SGPA or CGPA. The Major Project is a\ncourse of 4 to 6 credits, normally done in the seventh and eighth semesters.\n6.4 Minor, Honors and Focus Area\nOption\nExtra credits\nWho is eligible\nMinor\n15 to 20\nCleared all first and second semester courses in the first attempt, with\nCGPA of 7 or above and GPA of 7.0 or above in the common first-year\ncourses. Opted in the third semester; courses from the third to eighth\nsemester.\nHonors\n15 to 20 (PG-level",
       "metadata": {
         "chunk_index": 43,
-        "start_index": 18190
+        "start_index": 18331
       }
     },
     {
       "id": "chunk_0044",
-      "text": "CGPA of 7 or above and GPA of 7.0 or above in the common first-year\ncourses. Opted in the third semester; courses from the third to eighth\nsemester.\nHonors\n15 to 20 (PG-level\ncourses)\nCleared first to fourth semester courses in the first attempt with a CGPA\nof 8.0 or above at the end of the fourth semester. Opted after the fourth\nsemester. A GPA of 6.0 or above in the Honors courses is needed to\nget it mentioned in the degree.\nFocus Area\n15 to 20",
+      "text": "semester.\nHonors\n15 to 20 (PG-level\ncourses)\nCleared first to fourth semester courses in the first attempt with a CGPA\nof 8.0 or above at the end of the fourth semester. Opted after the fourth\nsemester. A GPA of 6.0 or above in the Honors courses is needed to\nget it mentioned in the degree.\nFocus Area\n15 to 20\nSame eligibility as Minor. Mentioned in the grade card only, not in the\ndegree certificate.\n6.5 Termination from the Programme",
       "metadata": {
         "chunk_index": 44,
-        "start_index": 18665
+        "start_index": 18804
       }
     },
     {
       "id": "chunk_0045",
-      "text": "Focus Area\n15 to 20\nSame eligibility as Minor. Mentioned in the grade card only, not in the\ndegree certificate.\n6.5 Termination from the Programme\nA student must leave the Institute without a degree if the minimum credits are not earned by the end of each\nyear: 15 credits by the end of the first year, 40 by the end of the second year, 60 by the end of the third year\nand 80 by the end of the fourth year. Temporary withdrawal is not counted for this. A student is also",
+      "text": "degree certificate.\n6.5 Termination from the Programme\nA student must leave the Institute without a degree if the minimum credits are not earned by the end of each\nyear: 15 credits by the end of the first year, 40 by the end of the second year, 60 by the end of the third year\nand 80 by the end of the fourth year. Temporary withdrawal is not counted for this. A student is also",
       "metadata": {
         "chunk_index": 45,
-        "start_index": 19096
+        "start_index": 19188
       }
     },
     {
@@ -398,18 +398,18 @@
     },
     {
       "id": "chunk_0049",
-      "text": "Students follow either the Physics cycle or the Chemistry cycle in the first two semesters. The common\ncourses are:\nCode\nCourse title\nL-T-P\nCredits\nMA110\nEngineering Mathematics - I\n3-0-0\n3\nMA111\nEngineering Mathematics - II\n3-0-0\n3\nPH110\nPhysics\n3-1-0\n4\nPH111\nPhysics Laboratory\n0-0-2\n1\nCY110\nChemistry\n3-0-0\n3\nCY111\nChemistry Laboratory\n0-0-3\n2\nWO110\nEngineering Mechanics\n3-0-0\n3\nME111\nEngineering Graphics\n1-0-3\n3\nSM110\nProfessional Communication\n3-0-0\n3\nCV110",
+      "text": "7.1 Courses Common to All First-Year B.Tech. Students\nStudents follow either the Physics cycle or the Chemistry cycle in the first two semesters. The common\ncourses are:\nCode\nCourse title\nL-T-P\nCredits\nMA110\nEngineering Mathematics - I\n3-0-0\n3\nMA111\nEngineering Mathematics - II\n3-0-0\n3\nPH110\nPhysics\n3-1-0\n4\nPH111\nPhysics Laboratory\n0-0-2\n1\nCY110\nChemistry\n3-0-0\n3\nCY111\nChemistry Laboratory\n0-0-3\n2\nWO110\nEngineering Mechanics\n3-0-0\n3\nME111\nEngineering Graphics\n1-0-3\n3\nSM110\nProfessional Communication\n3-0-0",
       "metadata": {
         "chunk_index": 49,
-        "start_index": 20891
+        "start_index": 20837
       }
     },
     {
       "id": "chunk_0050",
-      "text": "3\nSM110\nProfessional Communication\n3-0-0\n3\nCV110\nEnvironmental Studies (Mandatory Learning Course)\n1-0-0\n1\nSM111\nProfessional Ethics and Human Values (Mandatory Learning\nCourse)\n1-0-0\n1\nME100\nIntroduction to Design Thinking (Mandatory Learning Course)\n2-0-0\n2\nProgramming is taught in two sets. Set 1 (for Computer Science, Artificial Intelligence, Information Technology\nand Electronics and Communication branches) has CS110 C Programming (3 credits) and CS111 C",
+      "text": "1-0-3\n3\nSM110\nProfessional Communication\n3-0-0\n3\nCV110\nEnvironmental Studies (Mandatory Learning Course)\n1-0-0\n1\nSM111\nProfessional Ethics and Human Values (Mandatory Learning\nCourse)\n1-0-0\n1\nME100\nIntroduction to Design Thinking (Mandatory Learning Course)\n2-0-0\n2\nProgramming is taught in two sets. Set 1 (for Computer Science, Artificial Intelligence, Information Technology\nand Electronics and Communication branches) has CS110 C Programming (3 credits) and CS111 C",
       "metadata": {
         "chunk_index": 50,
-        "start_index": 21307
+        "start_index": 21301
       }
     },
     {
@@ -454,10 +454,10 @@
     },
     {
       "id": "chunk_0056",
-      "text": "8.1 Residential Campus\nNITK is a wholly residential institute, and all full-time students are required to live in the hostels. In special\ncircumstances, the Dean (Students Welfare) can permit a student to stay with a parent or guardian in the\ncampus or within a reasonable distance of the Institute. All hostel residents must follow the rules set by the\nBoard of NITKS Hostels Management. Hostel matters are looked after by the Prof. in-charge of Hostels and\nthe Chief Warden.",
+      "text": "Section 8: Residence and Hostel Rules\n8.1 Residential Campus\nNITK is a wholly residential institute, and all full-time students are required to live in the hostels. In special\ncircumstances, the Dean (Students Welfare) can permit a student to stay with a parent or guardian in the\ncampus or within a reasonable distance of the Institute. All hostel residents must follow the rules set by the\nBoard of NITKS Hostels Management. Hostel matters are looked after by the Prof. in-charge of Hostels and",
       "metadata": {
         "chunk_index": 56,
-        "start_index": 23885
+        "start_index": 23847
       }
     },
     {

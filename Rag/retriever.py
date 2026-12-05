@@ -32,8 +32,8 @@ COLLECTION_NAME = "campus_handbook"
 
 # The model specified in the project brief. It creates compact sentence vectors.
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-DEFAULT_CHUNK_SIZE = 500
-DEFAULT_CHUNK_OVERLAP = 50
+DEFAULT_CHUNK_SIZE = 512
+DEFAULT_CHUNK_OVERLAP = 64
 
 
 def load_handbook(source_path: Path) -> str:
